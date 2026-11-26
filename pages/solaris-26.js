@@ -1,8 +1,8 @@
-import WineNutrition from '@components/WineNutrition';
+import WineNutrition from "@components/WineNutrition";
 
 const solarisData = {
   name: "Solaris",
-  vintage: "2025",
+  vintage: "2026",
   wineType: "Wino białe półwytrawne",
   alcoholContent: "14.0",
   energyValueKj: "377",
@@ -19,16 +19,17 @@ const solarisData = {
   region: "Złoty Stok",
   grapeVariety: "Solaris",
   producer: "Aurum Terra",
-  description: "Na bazie gron odmiany Solaris. Urzeka aromatami grejpfruta, limonki i dojrzałych cytrusów, wzbogaconycg delikatną nutą owoców tropikalnych. Naturalny cukier resztkowy subtelnie równoważy żywą kwasowość, tworząc harmonijne, soczyste i niezwykle świeże wino o długim finiszu.",
+  description:
+    "Na bazie gron odmiany Solaris. Urzeka aromatami grejpfruta, limonki i dojrzałych cytrusów, wzbogaconycg delikatną nutą owoców tropikalnych. Naturalny cukier resztkowy subtelnie równoważy żywą kwasowość, tworząc harmonijne, soczyste i niezwykle świeże wino o długim finiszu.",
   characteristics: "krągłe • harmonijne • egzotyczne",
-  color: "#E88B73" // Coral/peach color from label
+  color: "#E88B73", // Coral/peach color from label
 };
 
-export default function Solaris25() {
+export default function Solaris26() {
   return <WineNutrition wineData={solarisData} />;
 }
 
 // This page doesn't use the main Layout component to avoid navigation and footer
-Solaris25.getLayout = function getLayout(page) {
+Solaris26.getLayout = function getLayout(page) {
   return page;
 };
