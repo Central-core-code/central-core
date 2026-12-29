@@ -22,7 +22,8 @@ const cabernetData = {
   description:
     "Z gron odmiany Cabernet Cortis, leżakowane w beczce z francuskiego dębu. W aromacie i smaku ciemne owoce leśne, jeżyna i czarna porzeczka łączą się z nutami przypraw oraz subtelnym akcentem beczki. Wytrawne, o wyraźnej strukturze i trwałym finiszu. Idealne do: pieczonych mięs i wołowiny, dziczyzny i grzybów, dojrzewających serów twardych, wędlin i pieczeni.",
   characteristics: "wytrawne • beczkowe • owocowe",
-  color: "#B794C4", // Lilac from label
+  color: "#F2A7BC", // Pink from label
+  image: "/wines/cabernet-cortis-26.jpg",
 };
 
 export default function CabernetCortis26() {

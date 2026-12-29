@@ -22,7 +22,8 @@ const cuveeData = {
   description:
     "Kupaż odmian Léon Millot i Maréchal Foch, leżakowany w beczce dębowej. Wyczuwalne ciemne owoce, nuty ziół oraz głębia nadana przez dąb. Wytrawne, o pełnej strukturze, miękkości i wyrazistym finiszu. Idealne do: pieczeni i duszonych mięs, dań z grzybami leśnymi, dojrzewających serów i wędlin, dań na chłodniejsze wieczory.",
   characteristics: "wytrawne • beczkowe • treściwe",
-  color: "#722F37", // Deep red (no Cuvée label yet)
+  color: "#B79AE0", // Lilac from label
+  image: "/wines/cuvee-1-26.jpg",
 };
 
 export default function Cuvee126() {

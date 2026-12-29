@@ -23,6 +23,7 @@ const solarisData = {
     "Na bazie gron odmiany Solaris. Urzeka aromatami grejpfruta, limonki i dojrzałych cytrusów, wzbogaconycg delikatną nutą owoców tropikalnych. Naturalny cukier resztkowy subtelnie równoważy żywą kwasowość, tworząc harmonijne, soczyste i niezwykle świeże wino o długim finiszu.",
   characteristics: "krągłe • harmonijne • egzotyczne",
   color: "#E88B73", // Coral/peach color from label
+  image: "/wines/solaris-26.jpg",
 };
 
 export default function Solaris26() {

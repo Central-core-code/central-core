@@ -23,7 +23,8 @@ const WineNutrition = ({ wineData }) => {
     producer,
     description,
     characteristics,
-    color
+    color,
+    image
   } = wineData;
 
   return (
@@ -45,6 +46,12 @@ const WineNutrition = ({ wineData }) => {
             {wineType && <p className="wine-type">{wineType}</p>}
             <div className="wine-color-indicator" style={{backgroundColor: color}}></div>
           </div>
+
+          {image && (
+            <div className="wine-image-card">
+              <img src={image} alt={`${name} ${vintage}`} />
+            </div>
+          )}
 
           {/* Wine details card */}
           <div className="wine-details-card">
@@ -212,6 +219,20 @@ const WineNutrition = ({ wineData }) => {
             margin: 20px auto 0;
             border: 3px solid rgba(255, 255, 255, 0.3);
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+          }
+
+          .wine-image-card {
+            background: #f4f4f4;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+          }
+
+          .wine-image-card img {
+            display: block;
+            width: 100%;
+            max-width: 420px;
+            height: auto;
+            margin: 0 auto;
           }
 
           .wine-details-card {

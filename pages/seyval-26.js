@@ -18,6 +18,7 @@ const seyvalData = {
   region: "Dolina Wisły",
   grapeVariety: "Seyval Blanc",
   color: "#f8f5a4", // Light golden color
+  image: "/wines/seyval-26.jpg",
 };
 
 export default function Seyval26() {
