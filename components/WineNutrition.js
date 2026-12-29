@@ -1,5 +1,6 @@
 import React from 'react';
 import Head from 'next/head';
+import { AurumTerraSygnet } from './AurumTerraLogo';
 
 // Default palette (Frankovka-style dark label) used when a wine has no theme.
 const DEFAULT_THEME = {
@@ -70,12 +71,22 @@ const WineNutrition = ({ wineData }) => {
       <div className="page" style={cssVars}>
         <main className="card">
           {/* Hero — mirrors the front of the label */}
+          <div className="topbar">
+            <AurumTerraSygnet className="topbar-mark" />
+            <div className="topbar-text">
+              <span className="topbar-name">aurum terra</span>
+              <span className="topbar-sub">Winnica · Złoty Stok</span>
+            </div>
+          </div>
+
           <header className="hero">
             <div className="brand">
               <span className="wordmark">aurum terra</span>
               <span className="vintage">{vintage}</span>
             </div>
-            <span className="script-a" aria-hidden="true">a</span>
+            <div className="hero-mark">
+              <AurumTerraSygnet />
+            </div>
             <h1 className="wine-name">{name}</h1>
           </header>
 
@@ -235,8 +246,8 @@ const WineNutrition = ({ wineData }) => {
             position: relative;
             overflow: hidden;
             background: var(--label);
-            padding: 36px 28px 32px;
-            min-height: 260px;
+            padding: 32px 28px 28px;
+            min-height: 420px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -265,16 +276,56 @@ const WineNutrition = ({ wineData }) => {
             color: var(--accent);
           }
 
-          .script-a {
+          /* Small logo bar — like the top-left corner of the label */
+          .topbar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 28px;
+            background: var(--page);
+            color: var(--text);
+          }
+
+          .topbar :global(.topbar-mark) {
+            width: 30px;
+            height: auto;
+            flex-shrink: 0;
+          }
+
+          .topbar-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+          }
+
+          .topbar-name {
+            font-size: 1.15rem;
+            font-weight: 600;
+          }
+
+          .topbar-sub {
+            font-size: 0.62rem;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+          }
+
+          /* Large sygnet — the big "a" on the label */
+          .hero-mark {
             position: absolute;
-            left: -10px;
-            bottom: -70px;
-            font-family: 'Brush Script MT', 'Snell Roundhand', cursive;
-            font-size: 300px;
-            line-height: 1;
+            left: 50%;
+            top: 44px;
+            transform: translateX(-56%);
+            width: 64%;
+            max-width: 320px;
             color: var(--accent);
-            opacity: 0.9;
             pointer-events: none;
+          }
+
+          .hero-mark :global(svg) {
+            display: block;
+            width: 100%;
+            height: auto;
           }
 
           .wine-name {
@@ -285,7 +336,7 @@ const WineNutrition = ({ wineData }) => {
             font-weight: 400;
             line-height: 1.1;
             color: var(--text);
-            text-align: right;
+            text-align: left;
           }
 
           /* Photo */
