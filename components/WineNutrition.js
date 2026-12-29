@@ -582,6 +582,13 @@ const WineNutrition = ({ wineData }) => {
             }
           }
 
+          @media (max-width: 480px) {
+            /* On narrow screens the sygnet would overlap the wordmark */
+            .hero-mark {
+              top: 112px;
+            }
+          }
+
           @media (max-width: 380px) {
             .wordmark {
               font-size: 1.8rem;
