@@ -1,6 +1,17 @@
 import React from 'react';
 import Head from 'next/head';
 
+// Default palette (Frankovka-style dark label) used when a wine has no theme.
+const DEFAULT_THEME = {
+  label: '#26070F', // main label field
+  page: '#0B0B0B', // side panels of the label
+  accent: '#F4A9BC', // script "a", vintage, wine type
+  text: '#FFFFFF',
+  muted: 'rgba(255, 255, 255, 0.7)',
+  line: 'rgba(255, 255, 255, 0.35)',
+  panel: '#333333', // "Idealne do" box
+};
+
 const WineNutrition = ({ wineData }) => {
   const {
     name,
@@ -21,405 +32,511 @@ const WineNutrition = ({ wineData }) => {
     grapeVariety,
     wineType,
     producer,
+    producerAddress,
+    batch,
+    volume,
     description,
     characteristics,
-    color,
-    image
+    pairings,
+    image,
+    theme: themeOverrides,
   } = wineData;
+
+  const theme = { ...DEFAULT_THEME, ...themeOverrides };
+  const cssVars = {
+    '--label': theme.label,
+    '--page': theme.page,
+    '--accent': theme.accent,
+    '--text': theme.text,
+    '--muted': theme.muted,
+    '--line': theme.line,
+    '--panel': theme.panel,
+  };
 
   return (
     <>
       <Head>
-        <title>{name} - Wartości Odżywcze</title>
+        <title>{`${name} ${vintage} – Aurum Terra`}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content={theme.label} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="true" />
-        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;500&display=swap" rel="stylesheet" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
       </Head>
 
-      <div className="wine-nutrition-page">
-        <div className="wine-container">
-          {/* Header with wine name */}
-          <div className="wine-header">
-            <h1 className="wine-title">{name}</h1>
-            <p className="wine-vintage">{vintage}</p>
-            {wineType && <p className="wine-type">{wineType}</p>}
-            <div className="wine-color-indicator" style={{backgroundColor: color}}></div>
-          </div>
+      <div className="page" style={cssVars}>
+        <main className="card">
+          {/* Hero — mirrors the front of the label */}
+          <header className="hero">
+            <div className="brand">
+              <span className="wordmark">aurum terra</span>
+              <span className="vintage">{vintage}</span>
+            </div>
+            <span className="script-a" aria-hidden="true">a</span>
+            <h1 className="wine-name">{name}</h1>
+          </header>
 
           {image && (
-            <div className="wine-image-card">
-              <img src={image} alt={`${name} ${vintage}`} />
+            <div className="photo">
+              <img src={image} alt={`Butelka ${name} ${vintage}`} />
             </div>
           )}
 
-          {/* Wine details card */}
-          <div className="wine-details-card">
-            <div className="wine-info-grid">
-              {producer && (
-                <div className="wine-info-item">
-                  <h3>Producent</h3>
-                  <p>{producer}</p>
-                </div>
-              )}
-              <div className="wine-info-item">
-                <h3>Region</h3>
-                <p>{region}</p>
-              </div>
-              <div className="wine-info-item">
-                <h3>Odmiana winorośli</h3>
-                <p>{grapeVariety}</p>
-              </div>
-              <div className="wine-info-item">
-                <h3>Temperatura podawania</h3>
-                <p>{servingTemp}</p>
-              </div>
-            </div>
-          </div>
+          {/* Description — mirrors the right panel of the label */}
+          <section className="section">
+            {wineType && <p className="wine-type">{wineType}</p>}
+            {description && <p className="description">{description}</p>}
+            {characteristics && <p className="characteristics">{characteristics}</p>}
 
-          {/* Wine description */}
-          {description && (
-            <div className="wine-description-card">
-              <h3>Opis wina</h3>
-              <p>{description}</p>
-              {characteristics && (
-                <div className="wine-characteristics">
-                  <span>{characteristics}</span>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Nutrition table */}
-          <div className="nutrition-card">
-            <h2 className="nutrition-title">Wartości Odżywcze</h2>
-            <p className="nutrition-subtitle">na 100ml produktu</p>
-
-            <div className="nutrition-table">
-              <div className="nutrition-row main-nutrient">
-                <span className="nutrient-name">Zawartość alkoholu</span>
-                <span className="nutrient-value">{alcoholContent}% vol.</span>
-              </div>
-
-              <div className="nutrition-row">
-                <span className="nutrient-name">Wartość energetyczna</span>
-                <span className="nutrient-value">
-                  {energyValueKj ? `${energyValueKj} kJ / ` : ''}{caloriesPer100ml} kcal
-                </span>
-              </div>
-
-              <div className="nutrition-row">
-                <span className="nutrient-name">Tłuszcz</span>
-                <span className="nutrient-value">{fat || '0'} g</span>
-              </div>
-
-              <div className="nutrition-row indent">
-                <span className="nutrient-name">w tym kwasy tłuszczowe nasycone</span>
-                <span className="nutrient-value">{saturatedFat || '0'} g</span>
-              </div>
-
-              <div className="nutrition-row">
-                <span className="nutrient-name">Węglowodany</span>
-                <span className="nutrient-value">{carbohydratesPer100ml}g</span>
-              </div>
-
-              <div className="nutrition-row indent">
-                <span className="nutrient-name">w tym cukry</span>
-                <span className="nutrient-value">{sugarsPer100ml}g</span>
-              </div>
-
-              <div className="nutrition-row">
-                <span className="nutrient-name">Białko</span>
-                <span className="nutrient-value">{protein || '0'} g</span>
-              </div>
-
-              <div className="nutrition-row">
-                <span className="nutrient-name">Sól</span>
-                <span className="nutrient-value">{salt || '0'} g</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Additional info */}
-          <div className="additional-info">
-            <div className="info-item">
-              <h3>Siarczyny</h3>
-              <p>{sulphites}</p>
-            </div>
-
-            {allergens && (
-              <div className="info-item">
-                <h3>Alergeny</h3>
-                <p>{allergens}</p>
+            {pairings && pairings.length > 0 && (
+              <div className="pairings">
+                <p className="pairings-title">Idealne do:</p>
+                <ul>
+                  {pairings.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
               </div>
             )}
-          </div>
 
-          {/* Footer note */}
-          <div className="wine-footer">
-            <p className="consumption-warning">
+            {servingTemp && (
+              <p className="serving">
+                Najlepiej serwować w temperaturze <strong>{servingTemp}</strong>.
+              </p>
+            )}
+          </section>
+
+          {/* Key facts */}
+          <section className="section facts">
+            {grapeVariety && (
+              <div className="fact">
+                <span className="fact-label">Odmiana</span>
+                <span className="fact-value">{grapeVariety}</span>
+              </div>
+            )}
+            {region && (
+              <div className="fact">
+                <span className="fact-label">Region</span>
+                <span className="fact-value">{region}</span>
+              </div>
+            )}
+            {volume && (
+              <div className="fact">
+                <span className="fact-label">Pojemność</span>
+                <span className="fact-value">{volume}</span>
+              </div>
+            )}
+            <div className="fact">
+              <span className="fact-label">Alkohol</span>
+              <span className="fact-value">{alcoholContent}% obj.</span>
+            </div>
+          </section>
+
+          {/* Nutrition table */}
+          <section className="section">
+            <h2 className="section-title">Wartość odżywcza</h2>
+            <p className="section-subtitle">w 100 ml produktu</p>
+
+            <div className="table">
+              <div className="row highlight">
+                <span>Wartość energetyczna</span>
+                <span>
+                  {energyValueKj ? `${energyValueKj} kJ / ` : ''}
+                  {caloriesPer100ml} kcal
+                </span>
+              </div>
+              <div className="row">
+                <span>Tłuszcz</span>
+                <span>{fat || '0'} g</span>
+              </div>
+              <div className="row indent">
+                <span>w tym kwasy tłuszczowe nasycone</span>
+                <span>{saturatedFat || '0'} g</span>
+              </div>
+              <div className="row">
+                <span>Węglowodany</span>
+                <span>{carbohydratesPer100ml || '0'} g</span>
+              </div>
+              <div className="row indent">
+                <span>w tym cukry</span>
+                <span>{sugarsPer100ml || '0'} g</span>
+              </div>
+              <div className="row">
+                <span>Białko</span>
+                <span>{protein || '0'} g</span>
+              </div>
+              <div className="row">
+                <span>Sól</span>
+                <span>{salt || '0'} g</span>
+              </div>
+            </div>
+          </section>
+
+          {/* Allergens & producer */}
+          <section className="section small">
+            {sulphites && (
+              <p>
+                <strong>{sulphites}.</strong>
+              </p>
+            )}
+            {allergens && <p>{allergens}.</p>}
+
+            {(producer || producerAddress) && (
+              <div className="producer">
+                <p className="fact-label">Wyprodukowano i zabutelkowano przez</p>
+                {producer && <p>{producer}</p>}
+                {producerAddress &&
+                  producerAddress.map((line) => <p key={line}>{line}</p>)}
+              </div>
+            )}
+
+            {batch && (
+              <p className="batch">
+                Numer partii: <span>{batch}</span>
+              </p>
+            )}
+          </section>
+
+          <footer className="footer">
+            <div className="band">
+              <span>Złoty Stok</span>
+              <span className="dash" />
+              <span>Góry Złote</span>
+              <span className="dash" />
+              <span>Sudety</span>
+            </div>
+            <p className="warning">
               Spożywaj odpowiedzialnie. Nadmierne spożywanie alkoholu szkodzi zdrowiu.
             </p>
-          </div>
-        </div>
+          </footer>
+        </main>
 
         <style jsx>{`
-          .wine-nutrition-page {
+          .page {
             min-height: 100vh;
-            background: linear-gradient(135deg, #F5E6D3 0%, #E8D5C4 50%, #F0C1A8 100%);
-            padding: 20px;
-            font-family: 'Lato', sans-serif;
+            background: var(--page);
+            color: var(--text);
+            font-family: 'Outfit', 'Helvetica Neue', Arial, sans-serif;
+            font-weight: 300;
+            -webkit-font-smoothing: antialiased;
           }
 
-          .wine-container {
-            max-width: 600px;
+          .card {
+            max-width: 560px;
             margin: 0 auto;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            background: var(--page);
+          }
+
+          /* Hero */
+          .hero {
+            position: relative;
             overflow: hidden;
+            background: var(--label);
+            padding: 36px 28px 32px;
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+          }
+
+          .brand {
             position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            line-height: 1;
           }
 
-          .wine-header {
-            background: linear-gradient(135deg, #8B4B3B 0%, #A0564A 100%);
-            color: white;
-            padding: 50px 30px;
-            text-align: center;
-            position: relative;
+          .wordmark {
+            font-size: 2.1rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            color: var(--text);
           }
 
-          .wine-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin: 0 0 10px 0;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+          .vintage {
+            margin-top: 8px;
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: var(--accent);
           }
 
-          .wine-vintage {
-            font-size: 1.2rem;
+          .script-a {
+            position: absolute;
+            left: -10px;
+            bottom: -70px;
+            font-family: 'Brush Script MT', 'Snell Roundhand', cursive;
+            font-size: 300px;
+            line-height: 1;
+            color: var(--accent);
             opacity: 0.9;
-            margin: 0;
-            font-weight: 300;
+            pointer-events: none;
           }
 
-          .wine-type {
-            font-size: 0.95rem;
-            opacity: 0.8;
-            margin: 5px 0 0 0;
-            font-weight: 300;
-            font-style: italic;
+          .wine-name {
+            position: relative;
+            z-index: 1;
+            margin: 48px 0 0;
+            font-size: 2.2rem;
+            font-weight: 400;
+            line-height: 1.1;
+            color: var(--text);
+            text-align: right;
           }
 
-          .wine-color-indicator {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            margin: 20px auto 0;
-            border: 3px solid rgba(255, 255, 255, 0.3);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+          /* Photo */
+          .photo {
+            background: #f1f1ef;
           }
 
-          .wine-image-card {
-            background: #f4f4f4;
-            border-bottom: 1px solid #eee;
-            text-align: center;
-          }
-
-          .wine-image-card img {
+          .photo img {
             display: block;
             width: 100%;
-            max-width: 420px;
+            max-width: 460px;
             height: auto;
             margin: 0 auto;
           }
 
-          .wine-details-card {
-            padding: 30px;
-            border-bottom: 1px solid #eee;
+          /* Sections */
+          .section {
+            padding: 28px;
+            border-bottom: 1px solid var(--line);
           }
 
-          .wine-description-card {
-            padding: 30px;
-            border-bottom: 1px solid #eee;
-            background: #FBF8F5;
-          }
-
-          .wine-description-card h3 {
-            color: #8B4B3B;
-            font-family: 'Playfair Display', serif;
-            font-size: 1.4rem;
+          .wine-type {
+            margin: 0 0 14px;
+            font-size: 1.15rem;
             font-weight: 600;
-            margin: 0 0 15px 0;
+            color: var(--accent);
           }
 
-          .wine-description-card p {
-            color: #5A4A42;
-            line-height: 1.7;
-            margin: 0 0 20px 0;
+          .description {
+            margin: 0;
+            font-size: 1.05rem;
+            line-height: 1.6;
+          }
+
+          .characteristics {
+            margin: 22px 0 0;
+            padding: 12px 0;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            text-align: center;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+          }
+
+          .pairings {
+            margin-top: 22px;
+            padding: 18px 20px;
+            background: var(--panel);
+          }
+
+          .pairings-title {
+            margin: 0 0 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+          }
+
+          .pairings ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+          }
+
+          .pairings li {
+            position: relative;
+            padding: 6px 0 6px 20px;
             font-size: 1rem;
           }
 
-          .wine-characteristics {
-            text-align: center;
-            padding: 15px;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+          .pairings li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 8px;
+            height: 8px;
+            margin-top: -4px;
+            border-radius: 50%;
+            background: var(--accent);
           }
 
-          .wine-characteristics span {
-            color: #E88B73;
-            font-weight: 500;
-            font-style: italic;
+          .serving {
+            margin: 20px 0 0;
             font-size: 0.95rem;
+            color: var(--muted);
           }
 
-          .wine-info-grid {
+          .serving strong {
+            color: var(--text);
+            font-weight: 500;
+          }
+
+          /* Facts */
+          .facts {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 24px;
           }
 
-          .wine-info-item h3 {
-            color: #8B4B3B;
-            font-size: 0.9rem;
-            font-weight: 600;
+          .fact {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+          }
+
+          .fact-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            margin: 0 0 5px 0;
+            color: var(--muted);
           }
 
-          .wine-info-item p {
-            color: #555;
-            font-size: 1.1rem;
-            margin: 0;
+          .fact-value {
+            font-size: 1.05rem;
             font-weight: 400;
           }
 
-          .nutrition-card {
-            padding: 30px;
-            border-bottom: 1px solid #eee;
+          /* Nutrition */
+          .section-title {
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 500;
           }
 
-          .nutrition-title {
-            font-family: 'Playfair Display', serif;
-            color: #8B4B3B;
-            font-size: 1.8rem;
-            font-weight: 600;
-            margin: 0 0 5px 0;
-            text-align: center;
-          }
-
-          .nutrition-subtitle {
-            text-align: center;
-            color: #7f8c8d;
+          .section-subtitle {
+            margin: 4px 0 18px;
             font-size: 0.9rem;
-            margin: 0 0 25px 0;
-            font-style: italic;
+            color: var(--muted);
           }
 
-          .nutrition-table {
-            background: #f8f9fa;
-            border-radius: 12px;
-            overflow: hidden;
+          .table {
+            border-top: 1px solid var(--line);
           }
 
-          .nutrition-row {
+          .row {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            padding: 15px 20px;
-            border-bottom: 1px solid #dee2e6;
+            gap: 16px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--line);
+            font-size: 1rem;
           }
 
-          .nutrition-row:last-child {
-            border-bottom: none;
-          }
-
-          .nutrition-row.indent .nutrient-name {
-            padding-left: 20px;
-            font-size: 0.9rem;
-            opacity: 0.9;
-          }
-
-          .nutrition-row.main-nutrient {
-            background: linear-gradient(135deg, #E88B73 0%, #D4775E 100%);
-            color: white;
-          }
-
-          .nutrient-name {
+          .row span:last-child {
             font-weight: 500;
-            font-size: 1rem;
+            white-space: nowrap;
           }
 
-          .nutrient-value {
-            font-weight: 600;
-            font-size: 1.1rem;
+          .row.indent span:first-child {
+            padding-left: 16px;
+            font-size: 0.92rem;
+            color: var(--muted);
           }
 
-          .additional-info {
-            padding: 30px;
-            border-bottom: 1px solid #eee;
+          .row.highlight {
+            margin: 0 -12px;
+            padding: 14px 12px;
+            background: var(--accent);
+            color: var(--label);
+            border-bottom: none;
+            font-weight: 500;
           }
 
-          .info-item {
-            margin-bottom: 20px;
-          }
-
-          .info-item:last-child {
-            margin-bottom: 0;
-          }
-
-          .info-item h3 {
-            color: #8B4B3B;
-            font-size: 1rem;
-            font-weight: 600;
-            margin: 0 0 8px 0;
-          }
-
-          .info-item p {
-            color: #555;
-            margin: 0;
+          /* Small print */
+          .small p {
+            margin: 0 0 6px;
+            font-size: 0.92rem;
             line-height: 1.5;
           }
 
-          .wine-footer {
-            padding: 25px 30px;
-            background: #f8f9fa;
+          .small strong {
+            font-weight: 500;
+            color: var(--accent);
+          }
+
+          .producer {
+            margin-top: 18px;
+          }
+
+          .producer .fact-label {
+            margin-bottom: 8px;
+          }
+
+          .batch {
+            margin-top: 18px !important;
+            color: var(--muted);
+          }
+
+          .batch span {
+            color: var(--text);
+            font-weight: 500;
+          }
+
+          /* Footer */
+          .footer {
+            padding: 0 0 32px;
+          }
+
+          .band {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--accent);
+            color: var(--label);
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+          }
+
+          .dash {
+            width: 28px;
+            height: 1px;
+            background: currentColor;
+          }
+
+          .warning {
+            margin: 20px 28px 0;
+            font-size: 0.82rem;
             text-align: center;
+            color: var(--muted);
           }
 
-          .consumption-warning {
-            color: #6c757d;
-            font-size: 0.85rem;
-            margin: 0;
-            font-style: italic;
+          @media (min-width: 600px) {
+            .page {
+              padding: 32px 0;
+            }
+
+            .card {
+              box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+            }
           }
 
-          @media (max-width: 768px) {
-            .wine-nutrition-page {
-              padding: 10px;
+          @media (max-width: 380px) {
+            .wordmark {
+              font-size: 1.8rem;
             }
 
-            .wine-title {
-              font-size: 2rem;
+            .wine-name {
+              font-size: 1.9rem;
             }
 
-            .wine-container {
-              margin: 0;
-              border-radius: 0;
+            .band {
+              gap: 8px;
+              letter-spacing: 0.08em;
             }
 
-            .wine-header {
-              padding: 30px 20px;
-            }
-
-            .wine-details-card,
-            .nutrition-card,
-            .additional-info {
-              padding: 20px;
+            .dash {
+              width: 16px;
             }
           }
         `}</style>

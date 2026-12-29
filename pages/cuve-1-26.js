@@ -1,29 +1,45 @@
 import WineNutrition from "@components/WineNutrition";
 
 const cuveeData = {
-  name: "Cuvée No. 1",
+  name: "Cuvée №1",
   vintage: "2026",
   wineType: "Wino czerwone wytrawne",
-  alcoholContent: "12.0",
+  alcoholContent: "12",
   energyValueKj: "274",
   caloriesPer100ml: "66",
-  fat: "0",
-  saturatedFat: "0",
   carbohydratesPer100ml: "0",
   sugarsPer100ml: "0",
+  fat: "0",
+  saturatedFat: "0",
   protein: "0",
   salt: "0",
   sulphites: "Zawiera siarczyny",
   allergens: "Może zawierać śladowe ilości białka jaja i mleka",
-  servingTemp: "16-18°C",
-  region: "Dolina Wisły",
+  volume: "750 ml",
+  region: "Złoty Stok, Góry Złote",
+  producer: "Central-Core Konrad Ogielski",
+  producerAddress: ["Winnica Aurum Terra", "ul. Staszica 16/1", "57-250 Złoty Stok"],
   grapeVariety: "Léon Millot, Maréchal Foch",
-  producer: "Aurum Terra",
+  servingTemp: "16-18°C",
+  batch: "L-CUV/01/26",
   description:
-    "Kupaż odmian Léon Millot i Maréchal Foch, leżakowany w beczce dębowej. Wyczuwalne ciemne owoce, nuty ziół oraz głębia nadana przez dąb. Wytrawne, o pełnej strukturze, miękkości i wyrazistym finiszu. Idealne do: pieczeni i duszonych mięs, dań z grzybami leśnymi, dojrzewających serów i wędlin, dań na chłodniejsze wieczory.",
-  characteristics: "wytrawne • beczkowe • treściwe",
-  color: "#B79AE0", // Lilac from label
+    "Kupaż odmian Léon Millot i Maréchal Foch, leżakowany w beczce dębowej. Wyczuwalne ciemne owoce, nuty ziół oraz głębia nadana przez dąb. Wytrawne, o pełnej strukturze, miękkości i wyrazistym finiszu.",
+  characteristics: "wytrawne · beczkowe · treściwe",
+  pairings: [
+    "pieczeni i duszonych mięs",
+    "dań z grzybami leśnymi",
+    "dojrzewających serów i wędlin",
+  ],
   image: "/wines/cuvee-1-26.jpg",
+  theme: {
+    label: "#2C0C33",
+    page: "#0B0B0B",
+    accent: "#B590C6",
+    text: "#FFFFFF",
+    muted: "rgba(255, 255, 255, 0.68)",
+    line: "rgba(255, 255, 255, 0.3)",
+    panel: "#333333",
+  },
 };
 
 export default function Cuvee126() {
