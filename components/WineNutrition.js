@@ -151,35 +151,35 @@ const WineNutrition = ({ wineData }) => {
             <h2 className="section-title">Wartość odżywcza</h2>
             <p className="section-subtitle">w 100 ml produktu</p>
 
-            <div className="table">
-              <div className="row highlight">
+            <div className="nutri-table">
+              <div className="nutri-row highlight">
                 <span>Wartość energetyczna</span>
                 <span>
                   {energyValueKj ? `${energyValueKj} kJ / ` : ''}
                   {caloriesPer100ml} kcal
                 </span>
               </div>
-              <div className="row">
+              <div className="nutri-row">
                 <span>Tłuszcz</span>
                 <span>{fat || '0'} g</span>
               </div>
-              <div className="row indent">
+              <div className="nutri-row indent">
                 <span>w tym kwasy tłuszczowe nasycone</span>
                 <span>{saturatedFat || '0'} g</span>
               </div>
-              <div className="row">
+              <div className="nutri-row">
                 <span>Węglowodany</span>
                 <span>{carbohydratesPer100ml || '0'} g</span>
               </div>
-              <div className="row indent">
+              <div className="nutri-row indent">
                 <span>w tym cukry</span>
                 <span>{sugarsPer100ml || '0'} g</span>
               </div>
-              <div className="row">
+              <div className="nutri-row">
                 <span>Białko</span>
                 <span>{protein || '0'} g</span>
               </div>
-              <div className="row">
+              <div className="nutri-row">
                 <span>Sól</span>
                 <span>{salt || '0'} g</span>
               </div>
@@ -233,6 +233,16 @@ const WineNutrition = ({ wineData }) => {
             font-family: 'Outfit', 'Helvetica Neue', Arial, sans-serif;
             font-weight: 300;
             -webkit-font-smoothing: antialiased;
+          }
+
+          /* Reset global site styles (index.scss: p letter-spacing, italic serif headings) */
+          :where(.page) p,
+          :where(.page) h1,
+          :where(.page) h2 {
+            font-family: inherit;
+            font-style: normal;
+            letter-spacing: normal;
+            line-height: 1.5;
           }
 
           .card {
@@ -467,11 +477,11 @@ const WineNutrition = ({ wineData }) => {
             color: var(--muted);
           }
 
-          .table {
+          .nutri-table {
             border-top: 1px solid var(--line);
           }
 
-          .row {
+          .nutri-row {
             display: flex;
             justify-content: space-between;
             gap: 16px;
@@ -480,18 +490,18 @@ const WineNutrition = ({ wineData }) => {
             font-size: 1rem;
           }
 
-          .row span:last-child {
+          .nutri-row span:last-child {
             font-weight: 500;
             white-space: nowrap;
           }
 
-          .row.indent span:first-child {
+          .nutri-row.indent span:first-child {
             padding-left: 16px;
             font-size: 0.92rem;
             color: var(--muted);
           }
 
-          .row.highlight {
+          .nutri-row.highlight {
             margin: 0 -12px;
             padding: 14px 12px;
             background: var(--accent);
