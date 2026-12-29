@@ -25,11 +25,11 @@ const cuveeData = {
   color: "#722F37", // Deep red (no Cuvée label yet)
 };
 
-export default function CuveeNo126() {
+export default function Cuvee126() {
   return <WineNutrition wineData={cuveeData} />;
 }
 
 // This page doesn't use the main Layout component to avoid navigation and footer
-CuveeNo126.getLayout = function getLayout(page) {
+Cuvee126.getLayout = function getLayout(page) {
   return page;
 };
